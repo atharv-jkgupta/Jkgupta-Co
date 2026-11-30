@@ -602,7 +602,7 @@ const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>
 const M=n=>n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fd=d=>d?d.split('-').reverse().join('/'):'',C=()=>DB.clients[S.c],v=id=>document.getElementById(id).value;
 const msg=t=>document.getElementById('msg').innerHTML='<div class="card bad">'+E(t)+'</div>';
-const num=x=>{x=String(x==null?'':x).replace(/[,\s₹]|dr|cr/gi,'');return x===''?0:isNaN(x)?NaN:Math.abs(+x)};
+const num=x=>{x=String(x==null?'':x).replace(/[,\s₹]|rs\.?|inr|\/-|dr|cr/gi,'');if(x===''||/^[-\u2013\u2014\u2212.]+$/.test(x)||/^(nil|na|n\/a)$/i.test(x))return 0;if(/^\(.*\)$/.test(x))x=x.slice(1,-1);x=x.replace(/[-\u2212]$/,'');return x===''||isNaN(x)?NaN:Math.abs(+x)};
 const okd=(y,m,d)=>{const t=new Date(Date.UTC(y,m-1,d));return t.getUTCMonth()==m-1&&t.getUTCDate()==d?t.toISOString().slice(0,10):''};
 function pd(x){x=String(x||'').trim();let m;if(/^\d{5}(\.\d+)?$/.test(x)&&+x>30000&&+x<80000)return new Date(Date.UTC(1899,11,30)+Math.floor(+x)*864e5).toISOString().slice(0,10);
  if(m=x.match(/^(\d{1,2})[\/\-. ](\d{1,2})[\/\-. ](\d{2,4})/)){let y=+m[3];if(y<100)y+=2000;return okd(y,+m[2],+m[1])}
